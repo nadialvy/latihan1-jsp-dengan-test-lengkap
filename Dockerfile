@@ -1,4 +1,9 @@
-FROM tomcat:9.0-jdk11-temurin
+FROM tomcat:10.1-jdk11-temurin
+
+# Install MySQL client untuk unit test
+RUN apt-get update && \
+    apt-get install -y default-mysql-client && \
+    rm -rf /var/lib/apt/lists/*
 
 # Bersihkan webapps default Tomcat (ROOT, docs, host-manager, manager, examples)
 RUN rm -rf /usr/local/tomcat/webapps/*
@@ -10,5 +15,4 @@ EXPOSE 8080
 
 # Jalankan Tomcat
 CMD ["catalina.sh", "run"]
-
 

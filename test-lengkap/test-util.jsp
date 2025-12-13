@@ -5,23 +5,23 @@ class TestUtil{
 	}
 	
 	public String myDbHost(){
-		return "127.0.0.1";
+		return "db"; // Docker service name
 	}
 	
 	public String myCliDir(){
-		return "C:\\Users\\radit\\AppData\\Roaming\\DBeaverData\\drivers\\clients\\mysql\\win";
+		return "/usr/bin"; // Linux path
 	}
 	
 	public String webInfDir(){
-		return "C:\\apache-tomcat\\webapps\\latihan1-jsp\\WEB-INF";
+		return "/usr/local/tomcat/webapps/ROOT/WEB-INF";
 	}
 	
 	public String myCli(){
-		return myCliDir()+"\\mysql.exe";
+		return "mysql"; // MySQL client in PATH
 	}
 	
 	public String sqlFile(){
-		return webInfDir()+"\\dump-latihan1jsp-202511062206.sql";
+		return webInfDir()+"/dump-latihan1jsp-202511062206.sql";
 	}
 	
 	public void resetDb() throws Exception {
